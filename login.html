@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 企业管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .wave-wrapper {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wave1 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 70%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23165DFF' fill-opacity='0.08' d='M0,224L48,213.3C96,203,192,181,288,186.7C384,192,480,224,576,213.3C672,203,768,149,864,138.7C960,128,1056,160,1152,181.3C1248,203,1344,213,1392,218.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+      animation: wave1 28s linear infinite;
+    }
+
+    .wave2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 60%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2336CFC9' fill-opacity='0.06' d='M0,256L48,240C96,224,192,192,288,197.3C384,203,480,245,576,234.7C672,224,768,160,864,133.3C960,107,1056,117,1152,144C1248,171,1344,213,1392,234.7L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+      animation: wave2 20s linear infinite reverse;
+    }
+
+    .wave3 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 50%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230ea5e9' fill-opacity='0.04' d='M0,160L48,181.3C96,203,192,245,288,245.3C384,245,480,203,576,181.3C672,160,768,160,864,176C960,192,1056,224,1152,224C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+      animation: wave3 15s linear infinite;
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(22, 93, 255, 0.2);
+      border-radius: 50%;
+      animation: float 8s infinite linear;
+    }
+
+    .glow {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(22,93,255,0.05) 0%, rgba(22,93,255,0) 60%);
+      animation: glow 4s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes wave1 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes wave2 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes wave3 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes float { 0% { transform: translateY(0) translateX(0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-150px) translateX(20px); opacity: 0; } }
+    @keyframes glow { 0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); } }
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+  <div class="wave-wrapper">
+    <div class="wave1"></div>
+    <div class="wave2"></div>
+    <div class="wave3"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+
+  <div class="relative z-10 min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-white/90 backdrop-blur-md rounded-2xl shadow-xl p-8 space-y-6 border border-white/50">
+      <div class="text-center">
+        <h1 class="text-[#165DFF] text-2xl font-bold">企业管理系统</h1>
+        <p class="text-gray-500 mt-2">请登录以继续访问</p>
+      </div>
+
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">账号</label>
+          <div class="relative">
+            <i class="fa fa-user absolute left-3 top-3 text-gray-400"></i>
+            <input type="text" placeholder="请输入账号" value="admin" 
+              class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#165DFF] focus:border-[#165DFF] outline-none transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+          <div class="relative">
+            <i class="fa fa-lock absolute left-3 top-3 text-gray-400"></i>
+            <input type="password" placeholder="请输入密码" value="123456"
+              class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#165DFF] focus:border-[#165DFF] outline-none transition">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 text-gray-600 cursor-pointer">
+            <input type="checkbox" class="rounded text-[#165DFF]">
+            <span>记住我</span>
+          </label>
+          <a href="#" class="text-[#165DFF] hover:underline">忘记密码？</a>
+        </div>
+
+        <button type="button" onclick="location.href='dashboard-light.html'"
+          class="w-full bg-[#165DFF] hover:bg-[#165DFF]/90 text-white py-2.5 rounded-lg transition font-medium shadow hover:shadow-lg">
+          登 录
+        </button>
+      </form>
+
+      <div class="text-center text-gray-500 text-sm pt-4 border-t border-gray-100">
+        © 2025 企业管理系统 | 安全登录
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      container.appendChild(p);
+    }
+
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Enter') location.href='dashboard-light.html'
+    })
+  </script>
+</body>
+</html>
